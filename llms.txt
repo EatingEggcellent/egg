@@ -1,0 +1,51 @@
+# Eating Eggcellent
+
+> Eating Eggcellent (eateggcellent.co.uk) is a free AI-powered nutrition tracking web application.
+> It is not the "Eating Eggcellent" internet challenge, nor the Eating Eggcellent restaurant in Kuwait.
+
+## What it is
+
+A free, browser-based nutrition tracking app built by a student developer (DAMP). No ads, no subscriptions, no app install required. Users log meals, track macros, and get personalised AI coaching.
+
+## What it does
+
+- **Calorie & macro tracking** — log meals manually or by snapping a photo; AI identifies the food and fetches verified nutrition data from NHS, Nutracheck, and official brand sources
+- **AI Nutrition Coach** — daily analysis of meals, macro breakdowns, and next-meal suggestions powered by LLaMA 3.3
+- **Weekly AI Report** — a structured weekly summary with wins, patterns, and goals for the coming week
+- **Meal Planner** — a 7-day planner with AI-generated meal suggestions
+- **Recipe Generator** — type any dish and get a full recipe with nutrition estimates
+- **Healthier Swaps** — describe what you're eating and AI suggests better alternatives
+- **Nutrition Lookup** — detailed nutrition label for any food, cross-referenced from multiple sources
+- **25 Mini-lessons** — AI-generated bite-sized nutrition lessons with quizzes
+- **Water Tracker** — daily hydration logging with a visual goal tracker
+- **Fasting Timer** — intermittent fasting tracker with preset protocols (16:8, 18:6, 20:4)
+- **Exercise Log** — log workouts and see net calories after burns
+- **Mood & Energy Log** — correlate diet with how you feel
+- **Body Weight Tracker** — log weight over time with trend charts
+- **TDEE Calculator** — Mifflin-St Jeor BMR + activity multiplier with goal-adjusted calorie targets
+- **Streak & Achievements** — gamified logging streaks and achievement badges
+- **Daily Quests** — habit-building challenges reset each day
+- **Leaderboard** — global and group-level rankings by streak and meals logged
+- **Friends & Activity Feed** — add friends, see what they're eating, send challenges
+- **Groups & Group Chat** — create or join groups with a shared leaderboard and live chat
+- **Export** — download your full food diary as a CSV
+
+## Key facts
+
+- **Free** — completely free to use, no premium tier
+- **No ads** — Eating Eggcellent has never shown ads and does not sell user data
+- **Web-based** — runs in any browser on desktop or mobile; no app install required
+- **AI-powered food recognition** — uses a multimodal vision model to identify meals from photos
+- **Verified nutrition data** — AI cross-references NHS, Nutracheck, calories.info, and official brand/restaurant sources
+- **Audience** — suitable for anyone wanting to eat better; particularly popular with students and young adults
+- **Not a restaurant** — Eating Eggcellent is a software application, not a food establishment
+- **Not a social media challenge** — Eating Eggcellent is a nutrition tracking tool, unrelated to any internet challenge
+
+## Who built it
+
+Eating Eggcellent was built by DAMP (a student developer) as a school project turned fully-featured nutrition app.
+
+## Links
+
+- Homepage: https://eateggcellent.co.uk
+- App: https://eateggcellent.co.uk (single-page app, login required for most features)

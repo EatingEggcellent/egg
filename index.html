@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eating Eggcellent — Free AI Nutrition Tracking App</title>
+  <link rel="icon" type="image/x-icon" href="img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="Eating Eggcellent (eateggcellent.co.uk) is a free AI-powered nutrition tracking web app — not the internet challenge or the Kuwait restaurant. Log meals by photo, track calories and macros, get personalised AI coaching. No ads, no subscriptions." />
+  <meta name="keywords" content="eating eggcellent app, nutrition tracker, calorie counter, macro tracker, AI food diary, meal planner, free calorie app, TDEE calculator, healthy eating, nutrition coach, eateggcellent" />
+  <meta name="author" content="DAMP" />
+
+  <link rel="canonical" href="https://eateggcellent.co.uk" />
+
+  <meta property="og:title" content="Eating Eggcellent — Free AI Nutrition Tracking App" />
+  <meta property="og:description" content="Free AI-powered nutrition tracker. Log meals by photo, track calories and macros, get personalised AI coaching. No ads, no subscriptions." />
+  <meta property="og:url" content="https://eateggcellent.co.uk" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eating Eggcellent" />
+  <meta property="og:image" content="https://eateggcellent.co.uk/img/mascot.png" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Eating Eggcellent — Free AI Nutrition Tracking App" />
+  <meta name="twitter:description" content="Free AI-powered nutrition tracker. Log meals by photo, track calories and macros, get personalised AI coaching. No ads." />
+  <meta name="twitter:image" content="https://eateggcellent.co.uk/img/mascot.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "SoftwareApplication"],
+    "name": "Eating Eggcellent",
+    "alternateName": "eateggcellent",
+    "url": "https://eateggcellent.co.uk",
+    "sameAs": ["https://eateggcellent.co.uk"],
+    "description": "A free AI-powered nutrition tracking web application. Users log meals by photo or text search, track calories and macros, receive personalised AI coaching, plan meals, and learn nutrition through mini-lessons. Not a restaurant. Not an internet challenge.",
+    "applicationCategory": "HealthApplication",
+    "applicationSubCategory": "NutritionApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Any modern browser",
+    "inLanguage": "en-GB",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "GBP"
+    },
+    "featureList": [
+      "AI food recognition from photos",
+      "Calorie and macro tracking",
+      "AI nutrition coaching",
+      "Weekly AI progress reports",
+      "Meal planner with AI suggestions",
+      "Recipe generator",
+      "Healthier food swap suggestions",
+      "Nutrition label lookup",
+      "25 mini nutrition lessons with quizzes",
+      "Water intake tracker",
+      "Intermittent fasting timer",
+      "Exercise and calorie burn log",
+      "Body weight tracker",
+      "TDEE calculator",
+      "Streak and achievement system",
+      "Daily quests",
+      "Global and group leaderboards",
+      "Friends and activity feed",
+      "Group chat",
+      "Food diary CSV export"
+    ],
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "People wanting to improve their diet and nutrition"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "DAMP"
+    },
+    "keywords": "nutrition tracker, calorie counter, macro tracker, AI nutrition coach, food diary, meal planner, TDEE calculator, free nutrition app"
+  }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div id="mc-loading">
+  <div class="mc-logo">Eating Eggcellent</div>
+  <div class="mc-bar-wrap">
+    <div class="mc-bar-fill" id="mc-bar" style="width:0%"></div>
+    <div class="mc-bar-shine"></div>
+  </div>
+  <div class="mc-tip" id="mc-tip"><span>Tip:</span> Loading...</div>
+</div>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mascot"><img src="img/mascot.png" alt=""></div>
+      <div class="brand-text">
+        <h1>Eating Eggcellent</h1>
+        <p>Fuel your day</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Today</div>
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-item"><div class="nav-item-icon">🍳</div><span>Dashboard</span></a></li>
+        <li><a href="add-meal.html" class="nav-item"><div class="nav-item-icon">➕</div><span>Add a Meal</span></a></li>
+        <li><a href="water-tracker.html" class="nav-item"><div class="nav-item-icon">💧</div><span>Water Tracker</span></a></li>
+        <li><a href="fasting-timer.html" class="nav-item"><div class="nav-item-icon">⏱️</div><span>Fasting Timer</span></a></li>
+        <li><a href="log-exercise.html" class="nav-item"><div class="nav-item-icon">🏃</div><span>Log Exercise</span></a></li>
+        <li><a href="mood-energy.html" class="nav-item"><div class="nav-item-icon">😊</div><span>Mood & Energy</span></a></li>
+        <li><a href="daily-quests.html" class="nav-item"><div class="nav-item-icon">🎯</div><span>Daily Quests</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Plan</div>
+      <ul class="nav-list">
+        <li><a href="plan/index.html" class="nav-item"><div class="nav-item-icon">📅</div><span>Meal Planner</span></a></li>
+        <li><a href="plan/favorites/index.html" class="nav-item"><div class="nav-item-icon">⭐</div><span>Favourites</span></a></li>
+        <li><a href="plan/recipe-generator/index.html" class="nav-item"><div class="nav-item-icon">👨‍🍳</div><span>Recipe Generator</span></a></li>
+        <li><a href="plan/healthier-swaps/index.html" class="nav-item"><div class="nav-item-icon">🔄</div><span>Healthier Swaps</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Progress</div>
+      <ul class="nav-list">
+        <li><a href="progress/index.html" class="nav-item"><div class="nav-item-icon">📊</div><span>History & Charts</span></a></li>
+        <li><a href="progress/body-weight/index.html" class="nav-item"><div class="nav-item-icon">⚖️</div><span>Body Weight</span></a></li>
+        <li><a href="progress/weekly-comparison/index.html" class="nav-item"><div class="nav-item-icon">📈</div><span>Week Compare</span></a></li>
+        <li><a href="progress/coach/index.html" class="nav-item"><div class="nav-item-icon">🤖</div><span>AI Coach</span></a></li>
+        <li><a href="progress/weekly-report/index.html" class="nav-item"><div class="nav-item-icon">📋</div><span>Weekly Report</span></a></li>
+        <li><a href="progress/mini-lessons/index.html" class="nav-item"><div class="nav-item-icon">📚</div><span>Mini-lessons</span></a></li>
+        <li><a href="progress/achievements/index.html" class="nav-item"><div class="nav-item-icon">🏆</div><span>Achievements</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Community</div>
+      <ul class="nav-list">
+        <li><a href="community/friends/index.html" class="nav-item"><div class="nav-item-icon">🫂</div><span>Friends</span></a></li>
+        <li><a href="community/activity-feed/index.html" class="nav-item"><div class="nav-item-icon">📰</div><span>Activity Feed</span></a></li>
+        <li><a href="community/challenges/index.html" class="nav-item"><div class="nav-item-icon">⚔️</div><span>Challenges</span></a></li>
+        <li><a href="community/leaderboard/index.html" class="nav-item"><div class="nav-item-icon">🏅</div><span>Leaderboard</span></a></li>
+        <li><a href="community/groups/index.html" class="nav-item"><div class="nav-item-icon">👥</div><span>Groups</span></a></li>
+        <li><a href="community/profile/index.html" class="nav-item"><div class="nav-item-icon">👤</div><span>My Profile</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Tools</div>
+      <ul class="nav-list">
+        <li><a href="tools/tdee-calculator/index.html" class="nav-item"><div class="nav-item-icon">🔢</div><span>TDEE Calculator</span></a></li>
+        <li><a href="tools/nutrition-lookup/index.html" class="nav-item"><div class="nav-item-icon">🏷️</div><span>Nutrition Lookup</span></a></li>
+        <li><a href="tools/export-diary/index.html" class="nav-item"><div class="nav-item-icon">📤</div><span>Export Diary</span></a></li>
+        <li><a href="tools/settings/index.html" class="nav-item"><div class="nav-item-icon">⚙️</div><span>Settings</span></a></li>
+      </ul>
+    </div>
+    <div id="sidebarUserArea" style="margin-top:auto;border-top:1.5px solid #f3f4f6;padding-top:12px;"></div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div id="mainContent"></div>
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    loadDashboard();
+  });
+
+  function loadDashboard() {
+    Promise.all([api("/api/me"), api("/api/stats"), api("/api/meals?days=1")])
+      .then(async ([userRes, stats, meals]) => {
+        updateSidebarUser(userRes.user);
+        if (!userRes.user) {
+          const reviews = [
+            { name:'Eddy S.', stars:5, text:'Genuinely changed how I think about food. Never realised how little protein I was actually eating until I started logging.' },
+            { name:'Harry M.', stars:4, text:'Good app but it keeps telling me fried chicken is unhealthy. Some of us have standards. Photo detection got it right first time though.' },
+            { name:'Seth W.', stars:3, text:'Does what it says. Bit much to log every meal but the AI coach is actually useful when you bother with it.' },
+            { name:'Murdo V.M.', stars:5, text:'The streak feature is weirdly addictive. On a 14 day streak and genuinely annoyed at myself if I forget to log something.' },
+            { name:'Yahn N.S.', stars:4, text:'Solid. The weekly report made me realise I eat basically the same 4 meals on rotation. Working on it.' },
+            { name:'Alex S.W.', stars:5, text:'Free, no ads, actually works. The photo snap is insane — used it at lunch and it just knew. Recommended it to everyone.' },
+          ];
+
+          let displayReviews = reviews;
+          try {
+            const realReviews = await api('/api/reviews');
+            if (realReviews && realReviews.length >= 3) {
+              displayReviews = realReviews.map(r => ({
+                name: r.username,
+                stars: r.stars,
+                text: r.text,
+                avatar: r.avatar,
+                real: true
+              }));
+            }
+          } catch(e) {}
+
+          function reviewAvatarHtml(r) {
+            if (!r.real) return '';
+            if (r.avatar && r.avatar.startsWith('data:'))
+              return `<img src="${r.avatar}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;">`;
+            if (r.avatar && r.avatar.length <= 10)
+              return `<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#0a1aff);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">${r.avatar}</div>`;
+            return `<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#0a1aff);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:0.75rem;flex-shrink:0;">${r.name[0].toUpperCase()}</div>`;
+          }
+
+          const reviewCards = displayReviews.map(r => `
+            <div style="background:white;border:1.5px solid #e5e7eb;border-radius:16px;padding:18px;flex:1;min-width:200px;">
+              ${r.real ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">${reviewAvatarHtml(r)}<span style="font-weight:800;font-size:0.85rem;">${escHtml(r.name)}</span></div>` : ''}
+              <div style="color:#fbbf24;font-size:0.9rem;margin-bottom:6px;">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+              <p style="font-size:0.85rem;line-height:1.55;color:#374151;margin-bottom:10px;">"${escHtml(r.text)}"</p>
+              ${!r.real ? `<div style="font-size:0.75rem;font-weight:800;color:var(--text-soft);">— ${r.name}</div>` : ''}
+            </div>`).join('');
+
+          const features = [
+            ['📸','Snap a meal','Photo AI identifies your food and looks up official nutrition data automatically.'],
+            ['🤖','AI Coach','Get personalised daily analysis, suggestions, and a full weekly report.'],
+            ['📊','History & Charts','See your calorie and macro trends over time at a glance.'],
+            ['💧','Water Tracker','Log your daily hydration and stay on top of your water goal.'],
+            ['📚','Mini-lessons','25 bite-sized nutrition lessons with quizzes to test what you know.'],
+            ['⏱️','Fasting Timer','Track your intermittent fasting window with a live countdown.'],
+            ['🏃','Exercise Log','Log workouts and see your net calories after burns.'],
+            ['⭐','Favourites','Star your go-to meals and re-log them instantly in one tap.'],
+          ];
+          const featureGrid = features.map(([icon,title,desc]) => `
+            <div style="background:white;border:1.5px solid #e5e7eb;border-radius:16px;padding:16px;">
+              <div style="font-size:1.5rem;margin-bottom:8px;">${icon}</div>
+              <div style="font-weight:800;margin-bottom:4px;font-size:0.95rem;">${title}</div>
+              <div style="font-size:0.8rem;color:var(--text-soft);line-height:1.5;">${desc}</div>
+            </div>`).join('');
+
+          showScreen('', `
+            <div style="max-width:760px;margin:0 auto;">
+              <div style="text-align:center;padding:32px 0 24px;">
+                <img src="img/mascot.png" style="width:72px;margin-bottom:12px;" alt="">
+                <h1 style="font-size:2.2rem;font-weight:900;line-height:1.15;margin-bottom:10px;">Eating Eggcellent</h1>
+                <p style="font-size:1.05rem;color:var(--text-soft);max-width:480px;margin:0 auto 24px;line-height:1.6;">AI-powered nutrition tracking that actually teaches you to eat better. Free, fast, and genuinely useful.</p>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                  <button onclick="showRegisterScreen()" class="inline-btn" style="font-size:1rem;padding:13px 32px;background:var(--blue);color:white;">Create free account</button>
+                  <button onclick="showLoginScreen()" class="inline-btn" style="font-size:1rem;padding:13px 32px;background:#f3f4f6;color:var(--text-main);">Log in</button>
+                </div>
+              </div>
+
+              <div style="margin-bottom:32px;">
+                <h2 style="font-size:1.2rem;font-weight:900;margin-bottom:16px;">Everything you need</h2>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;">
+                  ${featureGrid}
+                </div>
+              </div>
+
+              <div style="background:linear-gradient(135deg,#0a1aff,#7c3aed);border-radius:20px;padding:24px;display:flex;gap:0;flex-wrap:wrap;margin-bottom:32px;text-align:center;">
+                ${[['25+','Nutrition lessons'],['AI','Powered coach'],['100%','Free to use'],['0','Ads ever']].map(([n,l]) => `
+                  <div style="flex:1;min-width:120px;padding:8px;border-right:1px solid rgba(255,255,255,0.15);">
+                    <div style="font-size:1.8rem;font-weight:900;color:white;">${n}</div>
+                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.7);font-weight:600;">${l}</div>
+                  </div>`).join('')}
+              </div>
+
+              <div style="margin-bottom:32px;">
+                <h2 style="font-size:1.2rem;font-weight:900;margin-bottom:16px;">What people are saying</h2>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  ${reviewCards}
+                </div>
+              </div>
+
+              <div style="text-align:center;background:#fafafa;border:1.5px solid #e5e7eb;border-radius:20px;padding:32px;margin-bottom:16px;">
+                <div style="font-size:1.3rem;font-weight:900;margin-bottom:8px;">Ready to start eating eggcellent?</div>
+                <p style="color:var(--text-soft);margin-bottom:20px;font-size:0.9rem;">Takes 30 seconds to sign up. No credit card. No nonsense.</p>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                  <button onclick="showRegisterScreen()" class="inline-btn" style="font-size:1rem;padding:13px 32px;background:var(--blue);color:white;">Get started — it's free</button>
+                  <button onclick="showLoginScreen()" class="inline-btn" style="font-size:1rem;padding:13px 32px;background:#f3f4f6;color:var(--text-main);">Already have an account</button>
+                </div>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        const user = userRes.user;
+        const today = (stats && stats.today) ? stats.today : {};
+        const goal = user.calorie_goal || 2000;
+        const kcal = today.calories || 0;
+        const pct = Math.min((kcal / goal) * 100, 100);
+        const over = kcal > goal;
+        const mealList = Array.isArray(meals) ? meals : [];
+
+        const streak = getStreak(mealList);
+        const waterToday = getWaterToday();
+        const waterGoal = parseInt(localStorage.getItem('water_goal') || '8');
+
+        const mealListHtml = mealList.length
+          ? mealList.map(m => `
+            <li class="meal-item">
+              <div>
+                <div class="meal-item-name">${escHtml(m.name)}</div>
+                <div class="meal-item-macros">${fmtMacros(m)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="meal-item-cal">${m.calories} kcal</span>
+                <button title="Add to favourites" style="background:none;border:none;cursor:pointer;font-size:1rem;opacity:0.5;transition:opacity 0.15s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5"
+                  onclick="addFavourite({name:'${escHtml(m.name).replace(/'/g,"\\'")}',calories:${m.calories||0},protein:${m.protein||0},carbs:${m.carbs||0},fat:${m.fat||0}})">⭐</button>
+                <button class="meal-delete" onclick="deleteMeal(${m.id})" title="Delete">✕</button>
+              </div>
+            </li>`).join("")
+          : `<li style="color:var(--text-soft);font-size:0.9rem;padding:8px 0;">No meals logged today yet.</li>`;
+
+        showScreen(`Good ${getGreeting()}, ${escHtml(user.username)}!`, `
+          <div class="goal-bar">
+            <label>Daily calorie goal:</label>
+            <input id="goalInput" type="number" min="500" max="10000" value="${goal}" style="width:100px;margin:0;">
+            <button class="inline-btn" onclick="saveGoal()" style="margin:0;">Save</button>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card calories">
+              <div class="stat-label">Calories today</div>
+              <div class="stat-value">${kcal}</div>
+              <div class="stat-unit">of ${goal} kcal goal</div>
+            </div>
+            <div class="stat-card" style="border-color:#fbbf24;background:#fffbeb;">
+              <div class="stat-label">Streak</div>
+              <div class="stat-value" style="color:#d97706;">${user.streak || 0}</div>
+              <div class="stat-unit">days 🔥</div>
+            </div>
+            <div class="stat-card" style="border-color:#f59e0b;background:#fffbeb;">
+              <div class="stat-label">Water</div>
+              <div class="stat-value" style="color:#3b82f6;">${waterToday}</div>
+              <div class="stat-unit">of ${waterGoal} glasses</div>
+              <div style="margin-top:6px;height:5px;border-radius:999px;background:#dbeafe;overflow:hidden;">
+                <div style="height:100%;width:${Math.min(100,Math.round(waterToday/waterGoal*100))}%;background:#3b82f6;border-radius:999px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Calorie progress</span>
+              <span>${kcal} / ${goal} kcal ${over ? '— over goal' : ''}</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill ${over ? 'over' : ''}" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <strong>Today's meals</strong>
+              ${streak > 1 ? `<span style="background:#fffbeb;border:1.5px solid #fbbf24;border-radius:999px;padding:2px 10px;font-size:0.75rem;font-weight:800;color:#d97706;">${streak} day streak</span>` : ''}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="add-meal.html" class="inline-btn">➕ Add meal</a>
+            </div>
+          </div>
+          <ul class="meal-list">${mealListHtml}</ul>
+        `);
+      }).catch(err => {
+        console.error('Dashboard error:', err);
+        showScreen("Dashboard", `<p style="color:red;">Could not connect to the server. Make sure the app is running.</p>`);
+      });
+  }
+
+  function saveGoal() {
+    const val = parseInt(document.getElementById('goalInput')?.value || 2000);
+    api("/api/goal","POST",{ calorie_goal: val }).then(() => {
+      showToast("Goal saved!");
+      loadDashboard();
+    });
+  }
+
+  function deleteMeal(id) {
+    if (!confirm("Delete this meal?")) return;
+    api(`/api/meals/${id}`, "DELETE").then(() => {
+      showToast("Meal deleted");
+      loadDashboard();
+    });
+  }
+
+  function relogFavourite(idx) {
+    const favs = getFavourites();
+    const fav = favs[idx];
+    if (!fav) return;
+    api("/api/meals", "POST", {
+      name: fav.name,
+      calories: fav.calories,
+      protein: fav.protein,
+      carbs: fav.carbs,
+      fat: fav.fat
+    }).then(res => {
+      if (res.error) { showToast("Error: " + res.error, 'error'); return; }
+      showToast(`Added ${fav.name}! ✓`, 'success');
+      loadDashboard();
+    });
+  }
+</script>
+
+</body>
+</html>
